@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Personal Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+
+  body {
+    font-family: 'Dancing Script', cursive;
+    margin: 0;
+    background-color: #e0f7f7;
+    color: #004d40;
+  }
+
+  header {
+    background-color: teal;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    background: #00796b;
+  }
+
+  nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  nav button:hover {
+    background-color: #004d40;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #004d40;
+    color: white;
+    margin-top: 3rem;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    nav {
+      flex-direction: column;
+    }
+
+    nav button {
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Portfolio</h1>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('portfolio')">Portfolio</button>
+  <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<main>
+  <section id="home" class="visible">
+    <h2>Welcome</h2>
+    <p>Hi! Welcome to my personal portfolio website. Here you can explore my work and get in touch.</p>
+    <img src="https://via.placeholder.com/400x200?text=Welcome+Image" alt="Welcome" />
+  </section>
+
+  <section id="portfolio" style="display:none;">
+    <h2>My Projects</h2>
+    <p>Here are some examples of my work:</p>
+    <img src="https://via.placeholder.com/300x200?text=Project+1" alt="Project 1" />
+    <img src="https://via.placeholder.com/300x200?text=Project+2" alt="Project 2" />
+  </section>
+
+  <section id="contact" style="display:none;">
+    <h2>Contact Me</h2>
+    <p>You can reach me at: myemail@example.com</p>
+    <button onclick="alert('Thank you for reaching out!')">Send Message</button>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 My Portfolio
+</footer>
+
+<script>
+  function showPage(pageId) {
+    console.log('showPage called with:', pageId);
+    const sections = document.querySelectorAll('main section');
+    sections.forEach(sec => {
+      if (sec.id === pageId) {
+        sec.style.display = '';
+        setTimeout(() => sec.classList.add('visible'), 10);
+      } else {
+        sec.style.display = 'none';
+        sec.classList.remove('visible');
+      }
+    });
+  }
+  // Animate sections on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('main section.visible').forEach(sec => {
+      sec.style.opacity = '1';
+      sec.style.transform = 'translateY(0)';
+    });
+  });
+</script>
+
+</body>
+</html>
